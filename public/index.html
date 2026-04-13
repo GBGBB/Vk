@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ajude a Heloisa a conquistar seu tratamento. Sua doação faz a diferença!">
+    <meta name="theme-color" content="#e63946">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ajude a Heloisa - Campanha de Vaquinha">
+    <meta property="og:description" content="Você pode mudar tudo com um gesto. Doe agora e faça parte dessa transformação!">
+    <meta property="og:image" content="https://causasolidaria.com/heloisa/og-image.jpg">
+
+    <!-- TikTok Pixel -->
+    <script>
+        !function (w, d, t) {
+            w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","ready","alias","debug","on","off","once","reset","set","push"],ttq.setFunc=function(e){ttq.push([e,arguments])};var h="head";["on","once","reset"].forEach(function(e){ttq.setFunc(e)});ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=d.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;var o=d.getElementsByTagName(h)[0];o.parentNode.insertBefore(n,o)};
+            ttq.load('69da57d32578a344d302710c');
+            ttq.page();
+        }(window, document, 'ttq');
+    </script>
+
+    <!-- UTM Capture Script -->
+    <script>
+        (function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const utmParams = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+            const sessionData = {};
+
+            utmParams.forEach(param => {
+                if (urlParams.has(param)) {
+                    sessionData[param] = urlParams.get(param);
+                    sessionStorage.setItem(param, urlParams.get(param));
+                } else {
+                    sessionData[param] = sessionStorage.getItem(param) || '';
+                }
+            });
+
+            window.utmData = sessionData;
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- Exit Intent Modal -->
+    <div id="exit-modal" class="exit-modal hidden">
+        <div class="exit-modal-content">
+            <button class="exit-modal-close" id="exit-modal-close">&times;</button>
+            <div class="exit-modal-image">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+            </div>
+            <h2>Antes de ir...</h2>
+            <p>Sua doação de <strong>R$10</strong> já faz uma diferença enorme na vida da Heloisa.</p>
+            <p class="exit-urgency">Milhares precisam de ajuda. Não deixe para depois.</p>
+            <button class="btn-exit-donate" onclick="scrollToDonate()">Quero ajudar com R$10</button>
+            <button class="btn-exit-close" id="exit-modal-no">Agora não</button>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Mobile Floating Bar -->
+    <div class="mobile-floating-bar" id="mobile-bar">
+        <div class="mobile-bar-content">
+            <div class="mobile-bar-info">
+                <span class="mobile-bar-text">Faltam <strong>R$12.450</strong></span>
+            </div>
+            <button class="btn-donate-floating" onclick="scrollToDonate()">Doar Agora</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-background">
+            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Criança sendo ajudada" loading="eager">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span>Campanha Verificada</span>
+            </div>
+            <h1 class="hero-title">Você pode mudar tudo com <span class="highlight">um gesto de amor</span></h1>
+            <p class="hero-subtitle">Ajude a Heloisa a conquistar o tratamento que vai transformar sua vida</p>
+
+            <!-- Progress Bar Hero -->
+            <div class="hero-progress">
+                <div class="progress-info">
+                    <span class="progress-raised">R$37.550 arrecadados</span>
+                    <span class="progress-goal">Meta: R$50.000</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="hero-progress-bar" data-percent="75"></div>
+                </div>
+                <div class="progress-stats">
+                    <div class="progress-stat">
+                        <span class="stat-value" id="donors-count">247</span>
+                        <span class="stat-label">pessoas já ajudaram</span>
+                    </div>
+                    <div class="progress-stat">
+                        <span class="stat-value">75%</span>
+                        <span class="stat-label">da meta alcançada</span>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#donate" class="btn-hero-cta pulse-animation">Quero ajudar agora</a>
+
+            <div class="hero-trust">
+                <div class="trust-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0110 0v4"/>
+                    </svg>
+                    <span>Pagamento 100% seguro</span>
+                </div>
+                <div class="trust-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <span>Comprovante imediato</span>
+                </div>
+                <div class="trust-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <span>Impacto real</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Donation Form Section -->
+        <section id="donate" class="donation-section">
+            <div class="container">
+                <div class="donation-grid">
+                    <div class="donation-form-wrapper">
+                        <div class="form-header">
+                            <h2>Faça sua doação</h2>
+                            <p>Escolha o valor e a forma de pagamento</p>
+                        </div>
+
+                        <form id="donation-form" class="donation-form">
+                            <!-- Amount Selection -->
+                            <div class="form-group">
+                                <label class="form-label">Selecione o valor da doação</label>
+                                <div class="amount-grid">
+                                    <button type="button" class="amount-btn" data-value="25">
+                                        <span class="amount-value">R$25</span>
+                                    </button>
+                                    <button type="button" class="amount-btn popular" data-value="50">
+                                        <span class="popular-badge">Mais escolhido</span>
+                                        <span class="amount-value">R$50</span>
+                                    </button>
+                                    <button type="button" class="amount-btn" data-value="100">
+                                        <span class="amount-value">R$100</span>
+                                    </button>
+                                    <button type="button" class="amount-btn" data-value="200">
+                                        <span class="amount-value">R$200</span>
+                                    </button>
+                                </div>
+                                <div class="custom-amount">
+                                    <label class="form-label">Outro valor</label>
+                                    <div class="input-wrapper">
+                                        <span class="currency-symbol">R$</span>
+                                        <input type="number" id="custom-amount" placeholder="Digite o valor" min="10" step="1">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Payment Method -->
+                            <div class="form-group">
+                                <label class="form-label">Forma de pagamento</label>
+                                <div class="payment-methods">
+                                    <label class="payment-option pix-highlighted">
+                                        <input type="radio" name="payment" value="pix" checked>
+                                        <div class="payment-card">
+                                            <div class="payment-icon">
+                                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                                    <path d="M17.5 19c0 .828-.672 1.5-1.5 1.5h-2.5v-2h2.5c.276 0 .5.224.5.5v2zm-11-2c0-.276.224-.5.5-.5h2.5v2H7c-.828 0-1.5-.672-1.5-1.5v-2zm10-11h-2.5v2h2.5c.276 0 .5-.224.5-.5V6zm-11 0c0 .276-.224.5-.5.5H7v2H4.5C3.672 8.5 3 7.828 3 7V5zm5.5 2.5h2v11h-2v-11zm4 0h2v11h-2v-11z"/>
+                                                </svg>
+                                            </div>
+                                            <span class="payment-name">PIX</span>
+                                            <span class="payment-tag">Mais rápido</span>
+                                        </div>
+                                    </label>
+                                    <label class="payment-option">
+                                        <input type="radio" name="payment" value="card">
+                                        <div class="payment-card">
+                                            <div class="payment-icon">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                                                    <line x1="1" y1="10" x2="23" y2="10"/>
+                                                </svg>
+                                            </div>
+                                            <span class="payment-name">Cartão</span>
+                                            <span class="payment-installments">Até 12x</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Donor Info -->
+                            <div class="form-group">
+                                <label class="form-label">Seus dados</label>
+                                <div class="input-group">
+                                    <input type="text" id="donor-name" placeholder="Nome completo" required>
+                                </div>
+                                <div class="input-group">
+                                    <input type="email" id="donor-email" placeholder="E-mail" required>
+                                </div>
+                                <div class="input-group">
+                                    <input type="tel" id="donor-phone" placeholder="Telefone (opcional)">
+                                </div>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="anonymous-donation">
+                                    <span class="checkmark"></span>
+                                    <span>Fazer doação anônima</span>
+                                </label>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn-donate-submit pulse-animation">
+                                <span class="btn-text">Confirmar Doação</span>
+                                <span class="btn-loader hidden">
+                                    <svg class="spinner" viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="31.4 31.4" stroke-linecap="round"/>
+                                    </svg>
+                                </span>
+                            </button>
+
+                            <!-- Security Badges -->
+                            <div class="security-badges">
+                                <div class="badge-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                    </svg>
+                                    <span>SSL Secure</span>
+                                </div>
+                                <div class="badge-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                        <path d="M7 11V7a5 5 0 0110 0v4"/>
+                                    </svg>
+                                    <span>Pagamento Seguro</span>
+                                </div>
+                            </div>
+
+                            <!-- Recent Donations Feed -->
+                            <div class="recent-donations">
+                                <h4 class="donations-title">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                    </svg>
+                                    Doações recentes
+                                </h4>
+                                <div id="donations-feed" class="donations-feed"></div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Campaign Info Side -->
+                    <div class="campaign-info">
+                        <div class="campaign-image">
+                            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Heloisa" loading="lazy">
+                        </div>
+                        <div class="campaign-details">
+                            <h3>Sobre a Heloisa</h3>
+                            <p>Heloisa tem 8 anos e precisa de um tratamento especial que custa R$50.000. Sua família não tem condições de arcar com os custos sozinha.</p>
+                            <p>Com sua ajuda, podemos garantir que ela receba o cuidado que merece e mereça uma infância plena e saudável.</p>
+                        </div>
+
+                        <!-- Impact List -->
+                        <div class="impact-list">
+                            <h4>Seu impacto concreto:</h4>
+                            <ul>
+                                <li>
+                                    <span class="impact-amount">R$25</span>
+                                    <span class="impact-description">paga 5 sessões de fisioterapia</span>
+                                </li>
+                                <li>
+                                    <span class="impact-amount">R$50</span>
+                                    <span class="impact-description">garante medicamentos por 1 mês</span>
+                                </li>
+                                <li>
+                                    <span class="impact-amount">R$100</span>
+                                    <span class="impact-description">custeia exames especializados</span>
+                                </li>
+                                <li>
+                                    <span class="impact-amount">R$200</span>
+                                    <span class="impact-description">financia uma semana de tratamento</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Progress Bar Repeated -->
+                        <div class="urgency-progress">
+                            <div class="urgency-header">
+                                <span>Faltam apenas <strong>R$12.450</strong> para a meta!</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar urgency-bar" data-percent="75"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Storytelling Section -->
+        <section id="story" class="story-section">
+            <div class="container">
+                <div class="story-grid">
+                    <div class="story-content">
+                        <span class="section-tag">Nossa História</span>
+                        <h2>Uma jornada que precisa de você</h2>
+
+                        <div class="story-block">
+                            <div class="story-text">
+                                <p>Tudo começou há 2 anos, quando a Heloisa foi diagnosticada com uma condição rara que exige tratamento contínuo e especializado.</p>
+                            </div>
+                            <div class="story-image">
+                                <img src="https://images.unsplash.com/photo-1519834785169-98be25ec3f84?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Heloisa sorrindo" loading="lazy">
+                            </div>
+                        </div>
+
+                        <div class="story-block reverse">
+                            <div class="story-text">
+                                <p>Os médicos foram claros: com o tratamento adequado, a Heloisa terá uma vida normal. Sem ele, as consequências podem ser irreversíveis.</p>
+                            </div>
+                            <div class="story-image">
+                                <img src="https://images.unsplash.com/photo-1536640712-4d4c36ff0e4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Tratamento médico" loading="lazy">
+                            </div>
+                        </div>
+
+                        <div class="story-block">
+                            <div class="story-text">
+                                <p>A família já fez tudo que estava ao seu alcance, mas o custo do tratamento é muito alto. É aqui que você entra.</p>
+                            </div>
+                            <div class="story-image">
+                                <img src="https://images.unsplash.com/photo-1559027615-cd4674bef435?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Família unida" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Proof Section -->
+        <section id="supporters" class="supporters-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Prova Social</span>
+                    <h2>Quem já doou acredita nessa causa</h2>
+                    <p class="section-subtitle">Junte-se a <strong>247 pessoas</strong> que já fizeram a diferença</p>
+                </div>
+
+                <!-- Supporters Grid -->
+                <div class="supporters-grid">
+                    <div class="supporter-avatar">
+                        <div class="avatar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">M</div>
+                        <span class="supporter-name">Mariana S.</span>
+                    </div>
+                    <div class="supporter-avatar">
+                        <div class="avatar" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">R</div>
+                        <span class="supporter-name">Ricardo O.</span>
+                    </div>
+                    <div class="supporter-avatar">
+                        <div class="avatar" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">A</div>
+                        <span class="supporter-name">Ana P.</span>
+                    </div>
+                    <div class="supporter-avatar">
+                        <div class="avatar" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">J</div>
+                        <span class="supporter-name">João M.</span>
+                    </div>
+                    <div class="supporter-avatar">
+                        <div class="avatar" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">L</div>
+                        <span class="supporter-name">Lucia F.</span>
+                    </div>
+                    <div class="supporter-avatar more">
+                        <div class="avatar more-avatar">+242</div>
+                        <span class="supporter-name">outras pessoas</span>
+                    </div>
+                </div>
+
+                <!-- Testimonials -->
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <p class="testimonial-text">"Fiquei muito feliz em poder ajudar. O processo foi super rápido e recebi o comprovante na hora. Recomendo!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">M</div>
+                            <div class="author-info">
+                                <strong>Mariana Silva</strong>
+                                <span>Doadora desde 2024</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <p class="testimonial-text">"Campanha super confiável. Acompanho a evolução e vejo que cada centavo está sendo bem utilizado. Parabéns!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">R</div>
+                            <div class="author-info">
+                                <strong>Ricardo Oliveira</strong>
+                                <span>Doador desde 2024</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <p class="testimonial-text">"É gratificante saber que estou fazendo parte de algo maior. A Heloisa merece todo nosso apoio!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">A</div>
+                            <div class="author-info">
+                                <strong>Ana Paula</strong>
+                                <span>Doadora desde 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Urgency Section -->
+        <section id="urgency" class="urgency-section">
+            <div class="container urgency-container">
+                <div class="urgency-content">
+                    <span class="section-tag urgency-tag">Tempo Limitado</span>
+                    <h2>Campanha encerra em breve</h2>
+                    <p class="urgency-text">Não deixe para depois. Cada dia conta para a Heloisa receber o tratamento que precisa.</p>
+
+                    <!-- Countdown Timer -->
+                    <div class="countdown-timer" id="countdown" data-deadline="2026-04-30T23:59:59">
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="days">00</span>
+                            <span class="countdown-label">dias</span>
+                        </div>
+                        <div class="countdown-separator">:</div>
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="hours">00</span>
+                            <span class="countdown-label">horas</span>
+                        </div>
+                        <div class="countdown-separator">:</div>
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="minutes">00</span>
+                            <span class="countdown-label">minutos</span>
+                        </div>
+                        <div class="countdown-separator">:</div>
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="seconds">00</span>
+                            <span class="countdown-label">segundos</span>
+                        </div>
+                    </div>
+
+                    <a href="#donate" class="btn-urgency-cta pulse-animation">Quero ajudar agora</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Dúvidas Frequentes</span>
+                    <h2>Perguntas Frequentes</h2>
+                </div>
+
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>É seguro fazer uma doação aqui?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Sim, absolutamente. Utilizamos criptografia SSL de ponta a ponta e processamos todos os pagamentos através da Veno, uma plataforma certificada pelo Banco Central. Seus dados estão 100% protegidos.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Como recebo o comprovante da doação?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>O comprovante é enviado automaticamente para o seu e-mail imediatamente após a confirmação do pagamento. Para PIX, a confirmação é instantânea. Para cartão, pode levar até 2 minutos.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Posso cancelar minha doação?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Doações são contribuições voluntárias e não podem ser canceladas após a confirmação do pagamento. No entanto, em caso de erro ou cobrança indevida, entre em contato conosco que resolveremos imediatamente.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Quais formas de pagamento vocês aceitam?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Aceitamos PIX (confirmação instantânea) e cartões de crédito de todas as bandeiras (Visa, Mastercard, Elo, Amex) em até 12x sem juros. Trabalhamos também com boleto bancário.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Posso fazer uma doação anônima?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Sim! Basta marcar a opção "Fazer doação anônima" no formulário. Seu nome não aparecerá no mural de apoiadores, mas você ainda receberá o comprovante no seu e-mail.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Como sei que meu dinheiro está sendo bem utilizado?</span>
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Transparência é nossa prioridade. Enviamos atualizações periódicas por e-mail sobre o andamento do tratamento e a aplicação dos recursos. Você pode solicitar um relatório detalhado a qualquer momento.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span>Causa Solidária</span>
+                </div>
+                <p>Conectando corações generosos a quem precisa de ajuda.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Links Úteis</h4>
+                    <a href="#donate">Fazer Doação</a>
+                    <a href="#story">Conheça a História</a>
+                    <a href="#supporters">Apoiadores</a>
+                    <a href="#faq">Dúvidas</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Contato</h4>
+                    <a href="mailto:contato@causasolidaria.com">contato@causasolidaria.com</a>
+                    <a href="tel:+5511999999999">(11) 99999-9999</a>
+                    <span>Seg-Sex, 9h às 18h</span>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <a href="/termos">Termos de Uso</a>
+                    <a href="/privacidade">Política de Privacidade</a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Causa Solidária. Todos os direitos reservados.</p>
+            <p class="footer-disclaimer">Esta campanha é realizada em conformidade com a legislação brasileira.</p>
+        </div>
+    </footer>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="payment-modal hidden">
+        <div class="payment-modal-content">
+            <button class="payment-modal-close" id="payment-modal-close">&times;</button>
+            <div class="payment-modal-header">
+                <h2>Quase lá!</h2>
+                <p>Complete sua doação de <span id="modal-amount"></span></p>
+            </div>
+
+            <!-- PIX Content -->
+            <div id="pix-content" class="payment-content hidden">
+                <div class="pix-container">
+                    <div class="pix-code-display">
+                        <div id="pix-qr-code" class="pix-qr-code"></div>
+                        <p class="pix-instruction">Escaneie o QR Code ou use o código abaixo:</p>
+                        <div class="pix-copy-paste">
+                            <input type="text" id="pix-code" readonly value="00020126580014BR.GOV.BCB.PIX0136123e4567-e89b-12d3-a456-426614174000520400005303986540550.005802BR5913CausaSolidaria6008SaoPaulo62070503***6304">
+                            <button type="button" id="copy-pix" class="btn-copy">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                                </svg>
+                                <span>Copiar</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="pix-status">
+                        <div class="status-pending">
+                            <svg class="spinner" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="31.4 31.4" stroke-linecap="round"/>
+                            </svg>
+                            <p>Aguardando pagamento...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Content -->
+            <div id="card-content" class="payment-content hidden">
+                <form id="card-form" class="card-form">
+                    <div class="form-group">
+                        <label class="form-label">Número do cartão</label>
+                        <input type="text" id="card-number" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nome no cartão</label>
+                        <input type="text" id="card-name" placeholder="Como está no cartão" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label class="form-label">Validade</label>
+                            <input type="text" id="card-expiry" placeholder="MM/AA" maxlength="5" required>
+                        </div>
+                        <div class="form-group half">
+                            <label class="form-label">CVV</label>
+                            <input type="text" id="card-cvv" placeholder="123" maxlength="4" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Parcelas</label>
+                        <select id="card-installments" required>
+                            <option value="1">1x sem juros</option>
+                            <option value="2">2x sem juros</option>
+                            <option value="3">3x sem juros</option>
+                            <option value="4">4x sem juros</option>
+                            <option value="5">5x sem juros</option>
+                            <option value="6">6x sem juros</option>
+                            <option value="7">7x sem juros</option>
+                            <option value="8">8x sem juros</option>
+                            <option value="9">9x sem juros</option>
+                            <option value="10">10x sem juros</option>
+                            <option value="11">11x sem juros</option>
+                            <option value="12">12x sem juros</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-card-submit pulse-animation">
+                        Pagar Agora
+                    </button>
+                </form>
+            </div>
+
+            <div id="payment-error" class="payment-error hidden">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <h3>Ops, algo deu errado</h3>
+                <p>Não foi possível processar seu pagamento. Por favor, tente novamente.</p>
+                <button class="btn-try-again" onclick="retryPayment()">Tentar Novamente</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
